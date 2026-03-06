@@ -1,0 +1,1 @@
+<template><div>班级数据</div></template>
