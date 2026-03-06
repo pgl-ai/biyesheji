@@ -1,0 +1,40 @@
+# 数据库配置
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/smart_learn?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root # 你的MySQL用户名
+    password: 123456789 # 你的MySQL密码
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    password: # 你的Redis密码（无则留空）
+    database: 0
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+
+# JWT配置
+jwt:
+  secret: smartLearnJwtSecretKey1234567890 # JWT签名密钥（自定义）
+  expiration: 86400000 # 过期时间：24小时（毫秒）
+  header: Authorization # 请求头中的Token键名
+
+# 文件上传配置
+file:
+  upload-path: D:/smart-learn/upload/ # 本地文件上传路径（需自行创建）
+  access-path: /upload/** # 访问路径
+
+# 日志配置
+logging:
+  level:
+    com.learn: info
+    org.springframework.security: info
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'

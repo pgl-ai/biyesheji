@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: smart-learn-backend
+  profiles:
+    active: dev # 激活开发环境
+  servlet:
+    multipart:
+      max-file-size: 100MB # 最大文件上传大小
+      max-request-size: 100MB
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true # 下划线转驼峰
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 打印SQL日志
+  global-config:
+    db-config:
+      id-type: AUTO # 主键自增
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath:mapper/*.xml # MapperXML文件位置
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
